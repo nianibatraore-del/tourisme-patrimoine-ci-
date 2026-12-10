@@ -79,14 +79,19 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'tourisme_patrimoine_ci',
-        'USER': os.environ.get('DB_USER', 'postgres'),
-        # Le mot de passe n'est plus dans le code : définis la variable DB_PASSWORD
-        # (voir README.md).
+        # Base MySQL / MariaDB (script : tourisme_patrimoine_ci_mysql_mariadb.sql)
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': os.environ.get('DB_NAME', 'tourisme_patrimoine_ci'),
+        'USER': os.environ.get('DB_USER', 'root'),
+        # Le mot de passe n'est pas dans le code : définis la variable DB_PASSWORD
+        # (voir README.md). Vide par défaut, comme root sous XAMPP/WAMP.
         'PASSWORD': os.environ.get('DB_PASSWORD', ''),
-        'HOST': os.environ.get('DB_HOST', 'localhost'),
-        'PORT': os.environ.get('DB_PORT', '5432'),
+        'HOST': os.environ.get('DB_HOST', '127.0.0.1'),
+        'PORT': os.environ.get('DB_PORT', '3306'),
+        'OPTIONS': {
+            'charset': 'utf8mb4',
+            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+        },
     }
 }
 
